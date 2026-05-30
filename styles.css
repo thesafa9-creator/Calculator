@@ -1,0 +1,131 @@
+:root {
+  --bg: #141414;
+  --panel: #1f1f1f;
+  --text: #f5f5f5;
+  --muted: #a5a5a5;
+  --accent: #ff9f00;
+  --accent-2: #333333;
+  --button: #2b2b2b;
+  --button-hover: #3a3a3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #333 0%, #111 45%, #090909 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.calculator {
+  width: min(360px, 92vw);
+  background: linear-gradient(180deg, #1f1f1f 0%, #151515 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.display-panel {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.expression-display {
+  font-size: 0.95rem;
+  color: var(--muted);
+  min-height: 1.2rem;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display {
+  min-height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.02em;
+  word-wrap: break-word;
+  text-align: right;
+}
+
+.math-detail {
+  font-size: 0.95rem;
+  color: #f1c40f;
+  min-height: 1.2rem;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  border-radius: 18px;
+  padding: 22px 0;
+  font-size: 1.3rem;
+  color: var(--text);
+  background: var(--button);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--button-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 32px;
+}
+
+.btn-op,
+.btn-equals {
+  background: linear-gradient(180deg, #ffb74d 0%, #ff9f00 100%);
+  color: #111;
+}
+
+.btn-ac,
+.btn-sign,
+.btn-percent {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.btn-ac:hover,
+.btn-sign:hover,
+.btn-percent:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-op:hover,
+.btn-equals:hover {
+  background: linear-gradient(180deg, #ffc166 0%, #ffb23a 100%);
+}
